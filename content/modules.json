@@ -2,5 +2,7 @@
   "01-language-basics": "Language basics and strings",
   "02-oop": "OOP, records and sealed types",
   "03-exceptions": "Exceptions and null",
-  "04-generics": "Generics"
+  "04-generics": "Generics",
+  "05-collections": "Collections",
+  "06-streams": "Lambdas and streams"
 }

@@ -70,6 +70,47 @@ Java interview questions with a short answer you can say out loud, plus an optio
 - [What is heap pollution, and what does @SafeVarargs do?](content/04-generics/07-generic-array-varargs.md) (hard)
 - [Why is Enum declared as Enum\<E extends Enum\<E\>\>?](content/04-generics/08-recursive-generics.md) (hard)
 
+### Collections
+
+- [How do you choose between a List, a Set, a Queue and a Map?](content/05-collections/01-choosing-collection.md) (easy)
+- [When is LinkedList better than ArrayList?](content/05-collections/02-arraylist-linkedlist.md) (easy)
+- [What is the difference between HashMap, LinkedHashMap and TreeMap?](content/05-collections/03-map-types.md) (easy)
+- [How does HashSet make sure there are no duplicates?](content/05-collections/04-hashset.md) (easy)
+- [What is the difference between Comparable and Comparator?](content/05-collections/05-comparable-comparator.md) (easy)
+- [What is the difference between List.of, Arrays.asList and Collections.unmodifiableList?](content/05-collections/06-immutable-lists.md) (easy)
+- [Which class do you use for a stack or a queue?](content/05-collections/07-stack-queue-deque.md) (easy)
+- [Why do you get a ConcurrentModificationException with only one thread?](content/05-collections/08-concurrent-modification.md) (medium)
+- [How does HashMap work internally?](content/05-collections/09-hashmap-internals.md) (medium)
+- [What happens when a HashMap grows, and should you set its initial capacity?](content/05-collections/10-hashmap-capacity.md) (medium)
+- [What happens if you change an object that is used as a HashMap key?](content/05-collections/11-mutable-map-key.md) (medium)
+- [How do you count words with a Map in modern Java?](content/05-collections/12-map-compute-merge.md) (medium)
+- [How does PriorityQueue work, and how would you find the 10 largest of a million numbers?](content/05-collections/13-priority-queue.md) (medium)
+- [What can TreeMap do that HashMap can't?](content/05-collections/14-treemap.md) (medium)
+- [How would you implement an LRU cache in Java?](content/05-collections/15-lru-cache.md) (medium)
+- [What are sequenced collections?](content/05-collections/16-sequenced-collections.md) (medium)
+- [What is the difference between synchronized collections and concurrent collections?](content/05-collections/17-thread-safe-collections.md) (medium)
+- [Is HashMap.get() always O(1)?](content/05-collections/18-hashmap-collisions.md) (hard)
+- [How does ConcurrentHashMap allow parallel access?](content/05-collections/19-concurrent-hash-map.md) (hard)
+- [What goes wrong if compareTo is inconsistent with equals?](content/05-collections/20-comparator-equals.md) (hard)
+
+### Lambdas and streams
+
+- [What is a lambda expression?](content/06-streams/01-lambda-basics.md) (easy)
+- [Which functional interfaces should you know?](content/06-streams/02-functional-interfaces.md) (easy)
+- [What is a stream, and what are intermediate and terminal operations?](content/06-streams/03-stream-basics.md) (easy)
+- [What kinds of method references are there?](content/06-streams/04-method-references.md) (easy)
+- [What is the difference between map and flatMap?](content/06-streams/05-map-flatmap.md) (easy)
+- [When is a loop better than a stream?](content/06-streams/06-stream-vs-loop.md) (easy)
+- [How do you group and summarize data with streams?](content/06-streams/07-collect-grouping.md) (medium)
+- [What happens if Collectors.toMap finds the same key twice?](content/06-streams/08-stream-to-map.md) (medium)
+- [What is the difference between reduce and collect?](content/06-streams/09-stream-reduce.md) (medium)
+- [Why must variables used in a lambda be effectively final?](content/06-streams/10-lambda-capture.md) (medium)
+- [In what order are stream operations executed?](content/06-streams/11-stream-laziness.md) (medium)
+- [What is the difference between stream.toList() and collect(Collectors.toList())?](content/06-streams/12-stream-tolist.md) (medium)
+- [Why should functions in a stream have no side effects?](content/06-streams/14-stream-side-effects.md) (medium)
+- [When does a parallel stream make things faster?](content/06-streams/13-parallel-streams.md) (hard)
+- [How would you split a stream into groups of three?](content/06-streams/15-custom-collector.md) (hard)
+
 <!-- questions:end -->
 
 ## How progress works
