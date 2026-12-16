@@ -27,31 +27,23 @@ import java.util.stream.IntStream;
 
 public class ParallelStreams {
     public static void main(String[] args) {
-        List<Integer> broken = new ArrayList<>();
-        boolean lost = false;
-        for (int attempt = 0; attempt < 200 && !lost; attempt++) {
-            broken.clear();
-            try {
-                IntStream.range(0, 20_000).parallel().forEach(broken::add);
-                lost = broken.size() != 20_000;
-            } catch (ArrayIndexOutOfBoundsException e) {
-                lost = true;
-            }
-        }
-        System.out.println(lost || Runtime.getRuntime().availableProcessors() == 1);
+        List<Integer> shared = new ArrayList<>();
+        // IntStream.range(0, 20_000).parallel().forEach(shared::add);   // loses elements or throws
 
         List<Integer> correct = IntStream.range(0, 20_000).parallel().boxed().toList();
         System.out.println(correct.size() + " " + correct.get(19_999));
+
+        System.out.println(IntStream.range(0, 20_000).parallel().sum());
     }
 }
 ```
 
 ```output
-true
 20000 19999
+199990000
 ```
 
-Adding to a shared `ArrayList` loses elements or fails. `toList()` gives each part its own container and joins them in the right order.
+Adding to a shared `ArrayList` from several threads loses elements or fails, though not on every run, so a test can easily miss it. `toList()` gives each part its own container and joins them in the right order.
 
 **Blocking is the hidden danger.** If your lambda calls a slow service, it occupies the common pool, and every other parallel stream in the application waits too. Use an executor or virtual threads for that.
 
