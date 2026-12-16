@@ -111,6 +111,29 @@ Java interview questions with a short answer you can say out loud, plus an optio
 - [When does a parallel stream make things faster?](content/06-streams/13-parallel-streams.md) (hard)
 - [How would you split a stream into groups of three?](content/06-streams/15-custom-collector.md) (hard)
 
+### JVM, memory and garbage collection
+
+- [What is the difference between the stack and the heap?](content/07-jvm/01-stack-heap.md) (easy)
+- [When can an object be garbage collected?](content/07-jvm/02-gc-basics.md) (easy)
+- [What do System.gc() and finalize() do, and should you use them?](content/07-jvm/03-system-gc-finalize.md) (easy)
+- [How can Java have memory leaks if it has a garbage collector?](content/07-jvm/04-memory-leak.md) (easy)
+- [How do you set the heap size, especially in a container?](content/07-jvm/05-heap-size.md) (medium)
+- [What are the young and old generations?](content/07-jvm/06-gc-generations.md) (medium)
+- [Which garbage collectors does Java have, and how do you choose?](content/07-jvm/07-garbage-collectors.md) (medium)
+- [How does the G1 garbage collector work?](content/07-jvm/08-g1.md) (medium)
+- [What is a stop-the-world pause?](content/07-jvm/09-gc-pauses.md) (medium)
+- [What is metaspace?](content/07-jvm/10-metaspace.md) (medium)
+- [How does class loading work?](content/07-jvm/11-class-loading.md) (medium)
+- [What is the difference between ClassNotFoundException and NoClassDefFoundError?](content/07-jvm/12-class-not-found.md) (medium)
+- [What does the JIT compiler do?](content/07-jvm/13-jit.md) (medium)
+- [Which tools do you use to look inside a running JVM?](content/07-jvm/14-jvm-tools.md) (medium)
+- [What is reflection, and what are its downsides?](content/07-jvm/15-reflection.md) (medium)
+- [Why is Java's built-in serialization discouraged?](content/07-jvm/16-java-serialization.md) (medium)
+- [How can you make a Java application start faster?](content/07-jvm/17-startup-time.md) (medium)
+- [What are soft, weak and phantom references?](content/07-jvm/18-reference-types.md) (hard)
+- [How much memory does a Java object use?](content/07-jvm/19-object-layout.md) (hard)
+- [What is escape analysis?](content/07-jvm/20-escape-analysis.md) (hard)
+
 <!-- questions:end -->
 
 ## How progress works

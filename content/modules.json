@@ -4,5 +4,6 @@
   "03-exceptions": "Exceptions and null",
   "04-generics": "Generics",
   "05-collections": "Collections",
-  "06-streams": "Lambdas and streams"
+  "06-streams": "Lambdas and streams",
+  "07-jvm": "JVM, memory and garbage collection"
 }
