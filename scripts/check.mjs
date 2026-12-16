@@ -41,7 +41,9 @@ async function check({ path, spring, code, expected }) {
     if (stdout.trim() !== expected.trim()) throw new Error(`expected:\n${expected}\nactual:\n${stdout}`);
     console.log(`ok   ${path}`);
   } catch (e) {
-    const errors = (e.stderr ?? '').split('\n').filter(line => !line.startsWith('Picked up')).slice(0, 12).join('\n').trim();
+    const text = (e.stderr ?? '').split('\n').filter(line => !line.startsWith('Picked up'));
+    const start = Math.max(0, text.findIndex(line => line.startsWith('Exception in thread'))); // skip log messages
+    const errors = text.slice(start, start + 12).join('\n').trim();
     fail(path, errors || e.message);
   } finally {
     rmSync(dir, { recursive: true, force: true });

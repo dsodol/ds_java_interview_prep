@@ -1,6 +1,8 @@
 # Java Interview Deep Dive
 
-Java interview questions with a short answer you can say out loud, plus an optional deep dive.
+200 Java interview questions, from the basics to Spring, SQL and production scenarios. Each has a short answer you can say out loud, plus an optional deep dive.
+
+Every Java sample is a complete program that is run automatically, so what it prints is what the answer says.
 
 **Study site: https://dsodol.github.io/ds_java_interview_prep/**
 
@@ -133,6 +135,119 @@ Java interview questions with a short answer you can say out loud, plus an optio
 - [What are soft, weak and phantom references?](content/07-jvm/18-reference-types.md) (hard)
 - [How much memory does a Java object use?](content/07-jvm/19-object-layout.md) (hard)
 - [What is escape analysis?](content/07-jvm/20-escape-analysis.md) (hard)
+
+### Threads, locks and the memory model
+
+- [What is the difference between a process and a thread?](content/08-threads/01-process-thread.md) (easy)
+- [How do you run code on another thread?](content/08-threads/02-create-thread.md) (easy)
+- [What happens if you call run() instead of start()?](content/08-threads/03-start-run.md) (easy)
+- [What states can a thread be in?](content/08-threads/04-thread-states.md) (easy)
+- [What is the difference between sleep() and wait()?](content/08-threads/05-sleep-wait.md) (easy)
+- [What is a race condition?](content/08-threads/06-race-condition.md) (easy)
+- [What exactly does synchronized do?](content/08-threads/07-synchronized.md) (medium)
+- [What does volatile guarantee, and what doesn't it?](content/08-threads/08-volatile.md) (medium)
+- [What is a deadlock, and how do you prevent it?](content/08-threads/09-deadlock.md) (medium)
+- [Why must wait() be called in a loop?](content/08-threads/10-wait-notify.md) (medium)
+- [When would you use ReentrantLock instead of synchronized?](content/08-threads/11-reentrant-lock.md) (medium)
+- [When is a ReadWriteLock useful?](content/08-threads/12-read-write-lock.md) (medium)
+- [How do atomic classes work without locks?](content/08-threads/13-atomic-cas.md) (medium)
+- [What is a ThreadLocal, and why is it dangerous with thread pools?](content/08-threads/14-thread-local.md) (medium)
+- [How do you stop a thread correctly?](content/08-threads/15-thread-interrupt.md) (medium)
+- [How do you design a thread-safe class?](content/08-threads/16-thread-safe-class.md) (medium)
+- [How do you implement a producer and consumer in Java?](content/08-threads/17-producer-consumer.md) (medium)
+- [What is the Java Memory Model, and what does "happens-before" mean?](content/08-threads/18-happens-before.md) (hard)
+- [Why does double-checked locking need volatile, and how would you write a lazy singleton?](content/08-threads/19-double-checked-locking.md) (hard)
+- [Why can two threads slow each other down without sharing any data?](content/08-threads/20-false-sharing.md) (hard)
+
+### Executors, async and virtual threads
+
+- [What is an ExecutorService, and why use one?](content/09-concurrency/01-executor-basics.md) (easy)
+- [What is a Future?](content/09-concurrency/02-callable-future.md) (easy)
+- [What are virtual threads, and when do you use them?](content/09-concurrency/03-virtual-threads.md) (medium)
+- [How large should a thread pool be?](content/09-concurrency/04-thread-pool-size.md) (medium)
+- [In what order does ThreadPoolExecutor use core threads, the queue and maximum threads?](content/09-concurrency/05-thread-pool-executor.md) (medium)
+- [How do you shut down an ExecutorService properly?](content/09-concurrency/06-executor-shutdown.md) (medium)
+- [How do you combine asynchronous calls with CompletableFuture?](content/09-concurrency/07-completable-future.md) (medium)
+- [How do you handle errors and timeouts in CompletableFuture?](content/09-concurrency/08-completable-future-errors.md) (medium)
+- [What are CountDownLatch, CyclicBarrier and Semaphore for?](content/09-concurrency/10-latch-barrier-semaphore.md) (medium)
+- [What is the difference between scheduleAtFixedRate and scheduleWithFixedDelay?](content/09-concurrency/11-scheduled-executor.md) (medium)
+- [Do virtual threads replace reactive programming?](content/09-concurrency/14-virtual-reactive.md) (medium)
+- [On which thread do CompletableFuture steps run?](content/09-concurrency/09-completable-future-threads.md) (hard)
+- [How does the fork/join framework work?](content/09-concurrency/12-fork-join.md) (hard)
+- [What is pinning, and what should you watch for when moving to virtual threads?](content/09-concurrency/13-virtual-thread-pinning.md) (hard)
+- [What are structured concurrency and scoped values?](content/09-concurrency/15-structured-concurrency.md) (hard)
+
+### Design patterns and testing
+
+- [What are the SOLID principles?](content/10-design/01-solid.md) (easy)
+- [Which design patterns do you know from the JDK and Spring?](content/10-design/02-design-patterns-jdk.md) (easy)
+- [What is the difference between unit, integration and end-to-end tests?](content/10-design/07-test-types.md) (easy)
+- [What do you need to know about JUnit 5 and 6?](content/10-design/08-junit-basics.md) (easy)
+- [When do you use the builder pattern?](content/10-design/03-builder-pattern.md) (medium)
+- [How would you replace a long if/else or switch with the strategy pattern?](content/10-design/04-strategy-pattern.md) (medium)
+- [How do you add behavior to a class without changing it?](content/10-design/05-decorator-pattern.md) (medium)
+- [What is a mock, and when should you not use one?](content/10-design/09-mockito.md) (medium)
+- [How do you write code that is easy to test?](content/10-design/10-testable-code.md) (medium)
+- [How do frameworks add behavior to your objects at run time?](content/10-design/06-dynamic-proxy.md) (hard)
+
+### Spring and Spring Boot
+
+- [What are inversion of control and dependency injection?](content/11-spring/01-ioc-di.md) (easy)
+- [Why is constructor injection better than field injection?](content/11-spring/02-constructor-injection.md) (easy)
+- [What does Spring Boot add to Spring?](content/11-spring/03-spring-boot.md) (easy)
+- [What is the difference between @Component, @Service, @Repository and @Controller?](content/11-spring/04-stereotype-annotations.md) (easy)
+- [How do you build a REST endpoint with Spring?](content/11-spring/05-rest-controller.md) (easy)
+- [How do you configure a Spring Boot application for different environments?](content/11-spring/06-spring-configuration.md) (easy)
+- [Which bean scopes does Spring have?](content/11-spring/07-bean-scopes.md) (medium)
+- [What happens during the life of a Spring bean?](content/11-spring/08-bean-lifecycle.md) (medium)
+- [How does Spring Boot auto-configuration work?](content/11-spring/09-auto-configuration.md) (medium)
+- [What happens if there are two beans of the same type?](content/11-spring/10-multiple-beans.md) (medium)
+- [What do you do about a circular dependency between beans?](content/11-spring/11-circular-dependency.md) (medium)
+- [What happens when an HTTP request reaches a Spring application?](content/11-spring/12-spring-mvc-flow.md) (medium)
+- [How do you handle errors in a REST API?](content/11-spring/13-exception-advice.md) (medium)
+- [When does @Transactional roll back?](content/11-spring/14-transactional-rollback.md) (medium)
+- [What should you watch out for with @Async?](content/11-spring/15-spring-async.md) (medium)
+- [How does Spring Security protect an application?](content/11-spring/16-spring-security.md) (medium)
+- [How do you test a Spring Boot application?](content/11-spring/17-spring-testing.md) (medium)
+- [What do you need to run a Spring Boot service in production?](content/11-spring/18-spring-actuator.md) (medium)
+- [Why does @Transactional not work when you call the method from the same class?](content/11-spring/19-spring-proxies.md) (hard)
+- [What happens if you inject a prototype bean into a singleton?](content/11-spring/20-prototype-in-singleton.md) (hard)
+
+### SQL, JPA and transactions
+
+- [What is the difference between INNER JOIN and LEFT JOIN?](content/12-data/01-sql-joins.md) (easy)
+- [What is the difference between WHERE and HAVING?](content/12-data/02-sql-group-by.md) (easy)
+- [What does ACID mean?](content/12-data/03-acid.md) (easy)
+- [What is the relationship between JPA, Hibernate and Spring Data JPA?](content/12-data/04-jpa-hibernate.md) (easy)
+- [What is SQL injection, and how do you prevent it?](content/12-data/05-sql-injection.md) (easy)
+- [How does a database index work, and when is it not used?](content/12-data/06-sql-indexes.md) (medium)
+- [What states can a JPA entity have?](content/12-data/07-entity-states.md) (medium)
+- [What is the persistence context, and what is dirty checking?](content/12-data/08-dirty-checking.md) (medium)
+- [What is the N+1 problem, and how do you fix it?](content/12-data/09-n-plus-one.md) (medium)
+- [What causes a LazyInitializationException?](content/12-data/10-lazy-loading.md) (medium)
+- [What is the owning side of a relationship, and what does mappedBy mean?](content/12-data/11-jpa-relationships.md) (medium)
+- [What is the difference between optimistic and pessimistic locking?](content/12-data/12-optimistic-locking.md) (medium)
+- [How do you insert 100,000 rows efficiently with JPA?](content/12-data/13-jpa-batch.md) (hard)
+- [What problems do the transaction isolation levels prevent?](content/12-data/14-isolation-levels.md) (hard)
+- [What is the difference between REQUIRED and REQUIRES\_NEW?](content/12-data/15-transaction-propagation.md) (hard)
+
+### Production scenarios and mock rounds
+
+- [How do you talk about a difficult problem you solved?](content/13-scenarios/01-project-story.md) (easy)
+- [How should you approach a live coding task?](content/13-scenarios/02-live-coding.md) (easy)
+- [An endpoint has become slow. How do you find out why?](content/13-scenarios/03-scenario-slow-endpoint.md) (medium)
+- [A Java process uses 100% CPU. What do you do?](content/13-scenarios/04-scenario-high-cpu.md) (medium)
+- [The memory use of a service grows until it's restarted. How do you investigate?](content/13-scenarios/05-scenario-memory-growth.md) (medium)
+- [Your service reports "Connection is not available, request timed out". What's wrong?](content/13-scenarios/06-scenario-pool-exhausted.md) (medium)
+- [The application is running but no longer answers. How do you proceed?](content/13-scenarios/07-scenario-app-hangs.md) (medium)
+- [What can go wrong when you add a cache?](content/13-scenarios/09-scenario-cache.md) (medium)
+- [You depend on an unreliable external service. How do you protect your application?](content/13-scenarios/10-scenario-external-service.md) (medium)
+- [How do you process a 10 GB file with 512 MB of memory?](content/13-scenarios/11-scenario-large-file.md) (medium)
+- [Page 1 of a list is fast, but page 10,000 takes seconds. Why, and what do you do?](content/13-scenarios/12-scenario-pagination.md) (medium)
+- [A customer was charged twice. How do you prevent it?](content/13-scenarios/08-scenario-double-payment.md) (hard)
+- [How do you rename a database column without downtime?](content/13-scenarios/13-scenario-zero-downtime.md) (hard)
+- [How would you build a rate limiter?](content/13-scenarios/14-scenario-rate-limiter.md) (hard)
+- [Review this class: which problems do you see?](content/13-scenarios/15-mock-code-review.md) (hard)
 
 <!-- questions:end -->
 

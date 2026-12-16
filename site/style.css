@@ -54,6 +54,7 @@ button[aria-pressed=true],.primary{background:var(--fill);border-color:var(--fil
 .bar .known{background:light-dark(#0b4f8a,#4a9be0)}.bar .review{background:light-dark(#c8303b,#ff8b92)}
 .bar.big{height:16px;border-radius:8px}
 
+h1,#tree .title{overflow-wrap:anywhere}
 h1{margin:0 0 12px;font-size:clamp(26px,4vw,36px);line-height:1.15}
 h2{font-size:21px;margin:36px 0 10px}
 .total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -92,7 +93,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:a
 pre code{font-size:inherit;overflow-wrap:normal}
 :not(pre)>code{background:var(--code);padding:1px 5px;border-radius:4px}
 pre:has(.language-output)::before{content:"Output";display:block;color:var(--soft);font:13px system-ui,sans-serif}
-.answer table{border-collapse:collapse;width:100%;font-size:15px}
+.answer table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%;font-size:15px}
+.answer td code,.answer th code{overflow-wrap:break-word}
 .answer th,.answer td{border-bottom:1px solid var(--line);padding:6px 8px 6px 0;text-align:left;vertical-align:top}
 dialog{max-width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:24px}
 dialog h2{margin-top:0}
