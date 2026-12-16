@@ -1,0 +1,10 @@
+{
+  "name": "ds_java_interview_prep",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": { "marked": "^18.0.0" }
+}
