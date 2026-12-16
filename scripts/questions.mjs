@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const LEVELS = ['easy', 'medium', 'hard'];
+const RESERVED = ['overview', 'sync']; // used by the site for its own pages
 const REQUIRED = ['## Short answer', '<strong>Deep dive</strong>', '## Likely follow-ups', '## Common trap'];
 
 export function loadQuestions(root = 'content') {
@@ -24,6 +25,7 @@ export function loadQuestions(root = 'content') {
       }));
       for (const key of ['id', 'title', 'level', 'java']) if (!meta[key]) throw new Error(`${path}: missing "${key}"`);
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(meta.id)) throw new Error(`${path}: id may only use a-z, 0-9 and hyphens`);
+      if (RESERVED.includes(meta.id)) throw new Error(`${path}: id "${meta.id}" is reserved`);
       if (seen.has(meta.id)) throw new Error(`${path}: id "${meta.id}" is already used by ${seen.get(meta.id)}`);
       seen.set(meta.id, path);
       if (!LEVELS.includes(meta.level)) throw new Error(`${path}: level must be one of ${LEVELS.join(', ')}`);

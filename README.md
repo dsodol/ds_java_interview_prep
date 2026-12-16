@@ -46,11 +46,13 @@ Java interview questions with a short answer you can say out loud, plus an optio
 
 <!-- questions:end -->
 
-## Use your progress on more than one computer
+## How progress works
 
-Your ratings are saved in your browser. To share them between computers, make a folder just for this inside OneDrive, Dropbox or Google Drive. On each computer, open the study site, choose **Use your progress on more than one computer**, and pick that folder.
-
-This needs Chrome or Edge on a computer. In other browsers, you can export your progress to a file and import it elsewhere.
+- Rate each question **Knew it** or **Review again**. The tree and the overview show where you stand.
+- **Continue** opens the last question you were on, or the next one without a rating.
+- Questions you knew come back for review after 3 days, then after 7, 14, 30 and 60 days as you keep knowing them.
+- Progress is saved in your browser. To share it between computers, make a folder just for this inside OneDrive, Dropbox or Google Drive, and choose it under **Saving and sync** on each computer. This needs Chrome or Edge on a computer.
+- In any browser, you can export a backup and import it elsewhere.
 
 ## Add a question
 
