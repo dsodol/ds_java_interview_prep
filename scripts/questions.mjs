@@ -6,21 +6,33 @@ const LEVELS = ['easy', 'medium', 'hard'];
 const REQUIRED = ['## Short answer', '<strong>Deep dive</strong>', '## Likely follow-ups', '## Common trap'];
 
 export function loadQuestions(root = 'content') {
+  const modules = JSON.parse(readFileSync(join(root, 'modules.json'), 'utf8'));
+  const folders = readdirSync(root, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort();
   const questions = [];
-  for (const module of readdirSync(root).sort()) {
+  const seen = new Map();
+
+  for (const module of folders) {
+    if (!modules[module]) throw new Error(`${root}/${module}: add this folder to modules.json`);
+    const inModule = [];
     for (const file of readdirSync(join(root, module)).filter(f => f.endsWith('.md')).sort()) {
-      const path = join(root, module, file);
+      const path = `${root}/${module}/${file}`;
       const match = readFileSync(path, 'utf8').replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
       if (!match) throw new Error(`${path}: missing the --- header`);
       const meta = Object.fromEntries(match[1].split('\n').map(line => {
         const i = line.indexOf(':');
         return [line.slice(0, i).trim(), line.slice(i + 1).trim()];
       }));
-      for (const key of ['title', 'level', 'java']) if (!meta[key]) throw new Error(`${path}: missing "${key}"`);
+      for (const key of ['id', 'title', 'level', 'java']) if (!meta[key]) throw new Error(`${path}: missing "${key}"`);
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(meta.id)) throw new Error(`${path}: id may only use a-z, 0-9 and hyphens`);
+      if (seen.has(meta.id)) throw new Error(`${path}: id "${meta.id}" is already used by ${seen.get(meta.id)}`);
+      seen.set(meta.id, path);
       if (!LEVELS.includes(meta.level)) throw new Error(`${path}: level must be one of ${LEVELS.join(', ')}`);
       for (const part of REQUIRED) if (!match[2].includes(part)) throw new Error(`${path}: missing "${part}"`);
-      questions.push({ ...meta, path, id: `${module}/${file.slice(0, -3)}`, module, body: match[2] });
+      inModule.push({ ...meta, path, module, moduleTitle: modules[module], body: match[2] });
     }
+    // Easy questions first, then by file name.
+    inModule.sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.path.localeCompare(b.path));
+    questions.push(...inModule);
   }
   return questions;
 }

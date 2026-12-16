@@ -1,4 +1,5 @@
 ---
+id: constant-inlining
 title: Does reading a static final field always initialize its class?
 level: hard
 java: all versions

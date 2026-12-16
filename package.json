@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test",
     "check": "node scripts/check.mjs",
+    "readme": "node scripts/readme.mjs",
     "build": "node scripts/build.mjs"
   },
   "dependencies": { "marked": "^18.0.0" }

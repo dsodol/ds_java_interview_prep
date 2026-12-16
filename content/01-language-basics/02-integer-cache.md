@@ -1,4 +1,5 @@
 ---
+id: integer-cache
 title: Why can == be true for one pair of equal Integers and false for another?
 level: medium
 java: 5 and later
