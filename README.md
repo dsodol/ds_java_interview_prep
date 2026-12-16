@@ -44,6 +44,32 @@ Java interview questions with a short answer you can say out loud, plus an optio
 - [Which overload is called when you pass an int to methods taking long, Integer and int...?](content/02-oop/14-overload-resolution.md) (hard)
 - [Can you add a field in a subclass and still keep the equals() contract?](content/02-oop/15-equals-inheritance.md) (hard)
 
+### Exceptions and null
+
+- [What is the difference between checked and unchecked exceptions?](content/03-exceptions/01-exception-hierarchy.md) (easy)
+- [Does the finally block always run?](content/03-exceptions/02-try-catch-finally.md) (easy)
+- [What is the difference between throw and throws?](content/03-exceptions/03-throw-throws.md) (easy)
+- [How do you avoid NullPointerExceptions?](content/03-exceptions/09-null-handling.md) (easy)
+- [How does try-with-resources work, and why is it better than finally?](content/03-exceptions/04-try-with-resources.md) (medium)
+- [How do you design a good custom exception?](content/03-exceptions/06-custom-exceptions.md) (medium)
+- [What are common mistakes in exception handling?](content/03-exceptions/07-exception-best-practices.md) (medium)
+- [When should you use Optional?](content/03-exceptions/08-optional.md) (medium)
+- [What does a method return if both try and finally have a return statement?](content/03-exceptions/05-finally-return.md) (hard)
+- [What is the difference between StackOverflowError and OutOfMemoryError?](content/03-exceptions/10-stack-overflow-oom.md) (hard)
+
+### Generics
+
+- [What problem do generics solve?](content/04-generics/01-why-generics.md) (easy)
+- [How do you write a generic method?](content/04-generics/06-generic-method.md) (easy)
+- [What is type erasure?](content/04-generics/02-type-erasure.md) (medium)
+- [Why can you assign a String\[\] to an Object\[\], but not a List\<String\> to a List\<Object\>?](content/04-generics/04-arrays-generics-variance.md) (medium)
+- [What does \<T extends Comparable\<T\>\> mean?](content/04-generics/05-bounded-types.md) (medium)
+- [Why can't you use int as a type argument, and what does it cost?](content/04-generics/09-generics-primitives.md) (medium)
+- [How do you keep type information at run time when generics are erased?](content/04-generics/10-reifiable-class-token.md) (medium)
+- [What do ? extends T and ? super T mean, and when do you use each?](content/04-generics/03-wildcards-pecs.md) (hard)
+- [What is heap pollution, and what does @SafeVarargs do?](content/04-generics/07-generic-array-varargs.md) (hard)
+- [Why is Enum declared as Enum\<E extends Enum\<E\>\>?](content/04-generics/08-recursive-generics.md) (hard)
+
 <!-- questions:end -->
 
 ## How progress works
@@ -61,12 +87,14 @@ Each question is one Markdown file in `content/`. Start from an existing one.
 - `id` is how saved progress finds the question. Never change it, even if you rename the file or reword the title.
 - `level` is `easy`, `medium` or `hard`.
 - Every Java sample must be a complete program, followed by an `output` block with exactly what it prints.
+- Start a sample with ```` ```java spring ```` if it needs Spring, Hibernate, H2, JUnit or Mockito. The versions are in `samples/pom.xml`.
+- A new folder needs a title in `content/modules.json`.
 
 On each change, GitHub Actions runs every sample on Java 25 and stops the update if any output doesn't match.
 
 ## Run it locally
 
-You need Node 22 or later and Java 21 or later.
+You need Node 22 or later, Java 21 or later, and Maven.
 
 ```sh
 npm ci

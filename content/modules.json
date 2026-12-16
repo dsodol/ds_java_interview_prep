@@ -1,4 +1,6 @@
 {
   "01-language-basics": "Language basics and strings",
-  "02-oop": "OOP, records and sealed types"
+  "02-oop": "OOP, records and sealed types",
+  "03-exceptions": "Exceptions and null",
+  "04-generics": "Generics"
 }

@@ -221,8 +221,11 @@ $('end-review').addEventListener('click', () => { queue = null; go('overview'); 
 /* ---------- Tree: filters and open categories ---------- */
 
 // Runs only when a filter changes, so a question doesn't vanish from the tree while you are rating it.
+let openBefore = null; // open categories before a filter was set
 function filterTree() {
   const words = $('search').value.toLowerCase().split(/\s+/).filter(Boolean), level = $('level').value, wanted = $('status').value;
+  const filtered = !!(words.length || level || wanted);
+  if (filtered && !openBefore) openBefore = branches.filter(b => b.open);
   let shown = 0;
   for (const [id, link] of links) {
     const status = statusOf(progress, id), text = titleOf(id).toLowerCase();
@@ -231,9 +234,14 @@ function filterTree() {
     link.parentElement.hidden = !match;
     shown += match;
   }
-  for (const branch of branches) branch.hidden = !$$('li:not([hidden])', branch).length;
+  for (const branch of branches) {
+    branch.hidden = !$$('li:not([hidden])', branch).length;
+    if (filtered) branch.open = true;
+    else if (openBefore) branch.open = openBefore.includes(branch) || branch.contains(links.get(view) ?? null);
+  }
+  if (!filtered) openBefore = null;
   $('no-match').hidden = shown > 0;
-  $('clear-filters').hidden = !words.length && !level && !wanted;
+  $('clear-filters').hidden = !filtered;
   if (cards.has(view)) drawQuestion();
 }
 for (const id of ['search', 'level', 'status']) $(id).addEventListener('input', filterTree);
@@ -243,10 +251,18 @@ $('clear-filters').addEventListener('click', () => {
   $('search').focus();
 });
 
-const CLOSED = `${APP}.closed`; // which categories are collapsed, on this computer only
-try { for (const b of branches) b.open = !JSON.parse(localStorage.getItem(CLOSED) ?? '[]').includes(b.dataset.module); } catch {}
+const OPEN = `${APP}.open`; // which categories are open in the tree, on this computer only
+{
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(OPEN)); } catch {}
+  // On a first visit, open only the category you would continue with.
+  const start = links.get(continueFrom(progress, ids) ?? ids[0]).closest('details').dataset.module;
+  for (const b of branches) b.open = Array.isArray(saved) ? saved.includes(b.dataset.module) : b.dataset.module === start;
+}
+const isFiltered = () => !!($('search').value.trim() || $('level').value || $('status').value);
 for (const branch of branches) branch.addEventListener('toggle', () => {
-  try { localStorage.setItem(CLOSED, JSON.stringify(branches.filter(b => !b.open).map(b => b.dataset.module))); } catch {}
+  if (isFiltered()) return; // opened to show matches, not by choice
+  try { localStorage.setItem(OPEN, JSON.stringify(branches.filter(b => b.open).map(b => b.dataset.module))); } catch {}
 });
 
 function closeMenu() {
