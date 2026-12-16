@@ -35,6 +35,7 @@ A unit test checks a small piece of logic alone, in milliseconds. An integration
 
 - **How much test coverage is enough?** Coverage shows what was *not* tested. It doesn't say that the rest is checked well. Between 70 and 90% is common, and the important logic should be fully covered.
 - **What do you do with a test that fails now and then?** Fix or remove it soon. Once people get used to red builds, they overlook real errors.
+- **Which other testing tools should you know by name?** TestNG (an alternative to JUnit), REST Assured (readable HTTP tests), Cucumber (tests as sentences: given, when, then), JMeter and Gatling (load), and Playwright and Selenium (browser).
 
 ## Common trap
 

@@ -63,6 +63,7 @@ public class ProducerConsumer {
 
 - **When would you use Kafka or RabbitMQ instead?** When producers and consumers are separate applications, or when messages must survive a restart.
 - **What is a `SynchronousQueue`?** A queue without any capacity. Each `put` waits for a matching `take`.
+- **Which other blocking queues are there?** `DelayQueue` releases an element only after its time has come, `PriorityBlockingQueue` the most important one first, and `SynchronousQueue` hands over directly without storing.
 
 ## Common trap
 

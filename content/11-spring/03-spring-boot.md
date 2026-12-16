@@ -35,6 +35,7 @@ Spring gives you the container, web, data and transaction support, but you have 
 
 - **Why does Spring not find my component?** Most likely it's in a package that isn't below the main class. Put the main class in the top package.
 - **What version should you know?** Spring Boot 4 with Spring Framework 7 is current. Many companies still use version 3, which needs at least Java 17 and uses the `jakarta.*` packages instead of `javax.*`.
+- **What other Java frameworks are there?** Quarkus and Micronaut do much of their work at build time, so they start fast and need little memory. Jakarta EE is the standard behind many of them.
 
 ## Common trap
 

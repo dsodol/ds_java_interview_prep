@@ -64,6 +64,7 @@ Hello bob
 
 - **Does Spring destroy prototype beans?** No. It creates them and then forgets them. `@PreDestroy` isn't called.
 - **When are singletons created?** At startup, unless they're marked `@Lazy`. That's good, because errors in the configuration show up right away.
+- **Is a Spring singleton the same as the singleton pattern?** No. Spring creates one object for each bean definition and container. The pattern allows only one for each class loader, and the class enforces that itself.
 
 ## Common trap
 

@@ -43,6 +43,7 @@ So put columns compared with `=` first, then the one for a range or for sorting.
 - **What is a covering index?** One that contains all the columns a query needs. The database doesn't have to look at the table at all.
 - **Are foreign keys indexed automatically?** In MySQL yes, in PostgreSQL and Oracle no. A missing one makes joins and deletes slow.
 - **Why does an index on `gender` help little?** Each value matches a large part of the table. Reading the table directly is then cheaper.
+- **What is the difference between a clustered and a non-clustered index?** In a clustered one, the rows themselves are stored in the order of the index. In MySQL (InnoDB), that's the primary key. PostgreSQL stores rows separately, and all its indexes point to them.
 
 ## Common trap
 

@@ -57,6 +57,7 @@ There are versions for primitives that avoid boxing, such as `IntPredicate`, `To
 
 - **What does `@FunctionalInterface` do?** The compiler checks that there's exactly one abstract method. It's optional, but stops someone from adding a second one by mistake.
 - **What's the difference between `andThen` and `compose`?** `f.andThen(g)` runs `f` first. `f.compose(g)` runs `g` first.
+- **What is a higher-order function?** One that takes a function or returns one, such as `map` or `Comparator.comparing`.
 
 ## Common trap
 

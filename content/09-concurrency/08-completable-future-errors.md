@@ -64,6 +64,7 @@ TimeoutException
 
 - **What happens to an error that nobody handles?** Nothing visible. The future is failed, but nothing is logged. End each chain with a `join`, or with a `whenComplete` that logs.
 - **Does `cancel(true)` interrupt the thread?** No. For a `CompletableFuture`, it only marks the future as cancelled.
+- **How do you add retries?** With `exceptionallyCompose`, which starts a new attempt after an error. With waiting times and limits, a library such as Resilience4j is simpler.
 
 ## Common trap
 

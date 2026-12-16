@@ -33,6 +33,7 @@ The JVM starts by interpreting bytecode and counts how often methods run. Busy o
 
 - **What is warm-up, and why does it matter for deployments?** New instances are slow at first. Send them some traffic before they get their full share, or use the AOT cache of newer Java versions.
 - **What does "hot spot" mean?** A small part of the code that uses most of the time. The JVM is named after it.
+- **What is a megamorphic call?** A call that meets three or more implementations at the same place. The compiler can then usually no longer insert the method directly, and the call gets slower.
 
 ## Common trap
 

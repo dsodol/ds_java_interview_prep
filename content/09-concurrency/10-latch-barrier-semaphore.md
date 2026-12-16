@@ -72,6 +72,7 @@ both arrived
 
 - **Is a semaphore with one permit the same as a lock?** Almost. Any thread can release it, not only the one that acquired it, and it isn't reentrant.
 - **What if a thread at a barrier fails?** The barrier is *broken*, and all the others get a `BrokenBarrierException`.
+- **What are `Phaser` and `Exchanger` for?** A `Phaser` is a barrier whose number of participants may change. An `Exchanger` lets two threads swap one object each. Both are rare.
 
 ## Common trap
 

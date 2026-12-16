@@ -55,6 +55,7 @@ Without that override, `Copier` doesn't compile. If the conflict is between a su
 
 - **Why were `default` methods added?** To let existing interfaces grow without breaking the classes that implement them. `Collection.stream()` and `List.sort()` were added this way.
 - **What is a functional interface?** An interface with exactly one abstract method. You can implement it with a lambda.
+- **What is the diamond problem?** A class gets the same method from two sides. Java allows only one parent class, so it can only happen with default methods. Then you must override the method, and can choose with `A.super.method()`.
 
 ## Common trap
 

@@ -44,6 +44,7 @@ class OrderControllerTest {
 
 - **Why not H2 for tests?** Your production database understands other SQL and behaves differently with locks and types. With `@ServiceConnection`, a Testcontainer takes one line of code.
 - **How do you replace another HTTP service?** With WireMock or `MockRestServiceServer`. That also tests your timeouts and how you handle errors.
+- **How do you compare JSON in a test?** With JSONAssert or `MockMvc`'s `content().json(...)`. Both ignore the order of the fields and, if you want, additional ones.
 
 ## Common trap
 

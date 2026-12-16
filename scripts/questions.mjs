@@ -8,12 +8,14 @@ const REQUIRED = ['## Short answer', '<strong>Deep dive</strong>', '## Likely fo
 
 export function loadQuestions(root = 'content') {
   const modules = JSON.parse(readFileSync(join(root, 'modules.json'), 'utf8'));
-  const folders = readdirSync(root, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort();
+  const folders = Object.keys(modules); // the order in modules.json is the order in the course
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (entry.isDirectory() && !modules[entry.name]) throw new Error(`${root}/${entry.name}: add this folder to modules.json`);
+  }
   const questions = [];
   const seen = new Map();
 
   for (const module of folders) {
-    if (!modules[module]) throw new Error(`${root}/${module}: add this folder to modules.json`);
     const inModule = [];
     for (const file of readdirSync(join(root, module)).filter(f => f.endsWith('.md')).sort()) {
       const path = `${root}/${module}/${file}`;

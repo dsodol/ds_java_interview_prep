@@ -78,6 +78,7 @@ In a Spring project, use Resilience4j, or the `@Retryable` and `@ConcurrencyLimi
 
 - **What are the states of a circuit breaker?** *Closed*: calls go through. *Open*: they fail at once. *Half-open*: after a pause, a few test calls decide what comes next.
 - **What if the call doesn't have to happen right away?** Put it in a queue and do it later. Then a failure is no longer urgent.
+- **What is exponential backoff?** Wait longer before each new attempt, for example 1, 2, 4 and 8 seconds, plus a random part. The random part (*jitter*) prevents all clients from coming back at the same moment.
 
 ## Common trap
 

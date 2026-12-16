@@ -5,11 +5,18 @@
   "04-generics": "Generics",
   "05-collections": "Collections",
   "06-streams": "Lambdas and streams",
+  "14-apis": "Dates, files, JDBC and everyday APIs",
   "07-jvm": "JVM, memory and garbage collection",
   "08-threads": "Threads, locks and the memory model",
   "09-concurrency": "Executors, async and virtual threads",
   "10-design": "Design patterns and testing",
   "11-spring": "Spring and Spring Boot",
+  "15-web": "Web, REST and HTTP",
   "12-data": "SQL, JPA and transactions",
+  "16-microservices": "Microservices and system design",
+  "17-kafka": "Kafka and messaging",
+  "18-redis": "Redis and caching",
+  "19-kubernetes": "Docker and Kubernetes",
+  "20-coding": "Coding exercises",
   "13-scenarios": "Production scenarios and mock rounds"
 }

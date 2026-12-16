@@ -56,6 +56,7 @@ some animal
 
 - **Why use `@Override`?** The compiler then reports an error if nothing is actually overridden, for example because of a typo or a wrong parameter type.
 - **Can you overload `main`?** Yes, but the JVM still starts the standard entry point, such as `main(String[] args)`.
+- **What are static and dynamic binding?** With *static* (early) binding, the compiler decides: overloaded, static, private and final methods. With *dynamic* (late) binding, the object decides at run time: overridden methods.
 
 ## Common trap
 

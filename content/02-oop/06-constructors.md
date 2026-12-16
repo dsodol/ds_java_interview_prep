@@ -54,6 +54,7 @@ Car()
 
 - **Can a constructor be `private`?** Yes. It's used for singletons, utility classes and classes that are created through factory methods.
 - **What are the benefits of a static factory method?** It has a name, can return a cached object, and can return a subtype. `List.of` does all three.
+- **What is `this` for?** It's the current object. You need it if a parameter has the same name as a field (`this.name = name`), to call another constructor (`this(...)`), and to pass the object on.
 
 ## Common trap
 

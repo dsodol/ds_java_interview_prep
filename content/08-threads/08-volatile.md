@@ -53,6 +53,7 @@ Without `volatile`, this program may run forever. The JIT compiler sees that not
 - **Does a `volatile` array have volatile elements?** No. Only the reference to the array is volatile. Use `AtomicIntegerArray` for the elements.
 - **Is it slow?** Reading is about as cheap as a normal read on common processors. Writing costs more.
 - **What does it do for `long` and `double`?** Without it, a 32-bit JVM may write them in two halves, and a reader could see a mix. With `volatile`, that can't happen.
+- **What is tearing?** A thread sees half of an old and half of a new value. The language allows this for normal `long` and `double` fields, because they may be written in two parts. With `volatile`, it can't happen.
 
 ## Common trap
 

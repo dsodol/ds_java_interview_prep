@@ -55,6 +55,9 @@ public class CompletableFutureDemo {
 
 - **What's the difference between `join()` and `get()`?** `get()` throws checked exceptions, `join()` an unchecked `CompletionException`. In lambdas, `join()` is easier.
 - **Do you still need this with virtual threads?** Less often. Simple blocking code on virtual threads is easier to read. `CompletableFuture` is still useful when an API returns one.
+- **What's the difference between `thenApply`, `thenAccept` and `thenRun`?** `thenApply` takes the result and returns a new one, `thenAccept` only takes it, and `thenRun` gets nothing.
+- **Can you complete one by hand?** Yes, with `complete(value)` or `completeExceptionally(error)`. That's how you wrap an old API with callbacks. It can be completed only once.
+- **How do you test it?** Pass an executor that runs tasks directly, `Runnable::run`. Then everything happens in the test thread.
 
 ## Common trap
 

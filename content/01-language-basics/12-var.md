@@ -45,6 +45,7 @@ Ada 10
 
 - **What is the type of `var list = new ArrayList<>();`?** It's `ArrayList<Object>`, because nothing says what the elements are. This is rarely what you want.
 - **Is `var` a keyword?** Not quite. It's a reserved type name, so old code with a variable called `var` still compiles. A class can't be named `var`.
+- **Can `var` have a type you couldn't write down?** Yes. With `var x = new Object() { int count; };`, you can use `x.count`. Such types are called *non-denotable*.
 
 ## Common trap
 

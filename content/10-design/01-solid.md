@@ -62,6 +62,7 @@ A new rule is a new class. `Shipping` doesn't change.
 
 - **What's the standard example for Liskov?** A `Square` that extends `Rectangle`. If setting the width also changes the height, code that works for rectangles breaks.
 - **Can you overdo it?** Yes. An interface with a single implementation that will never get a second one only adds a file to read.
+- **Is dependency inversion the same as dependency injection?** No. *Inversion* is the principle: depend on an interface, not on a concrete class. *Injection* is a technique: the object gets what it needs from outside.
 
 ## Common trap
 

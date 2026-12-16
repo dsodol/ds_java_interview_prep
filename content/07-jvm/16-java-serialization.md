@@ -56,6 +56,8 @@ If you can't avoid it, set an `ObjectInputFilter` that allows only the classes y
 
 - **Where might you still meet it?** HTTP sessions shared between servers, RMI, and some caches.
 - **What does `Serializable` contain?** No methods. It's a *marker interface*.
+- **What is `Externalizable`?** An interface where you write and read all fields yourself. It needs a public constructor without parameters.
+- **What happens to static fields and parent classes?** Static fields aren't saved, because they belong to the class. If a parent class isn't `Serializable`, its constructor runs when reading, and its fields have their starting values.
 
 ## Common trap
 

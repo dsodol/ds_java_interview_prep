@@ -68,6 +68,7 @@ black tea
 
 - **Do you need to call `save()` after changing a managed entity?** No. Inside a transaction, the change is found and written anyway.
 - **What does `flush` do?** It sends the pending SQL to the database. The transaction stays open and can still be rolled back.
+- **Is there a difference between `EntityManager` and Hibernate's `Session`?** `Session` is Hibernate's version and extends `EntityManager` with more methods. `EntityManager` is the standard.
 
 ## Common trap
 

@@ -37,6 +37,7 @@ First find out what changed and who's affected: all requests or some, since when
 
 - **When is a cache the right answer?** When the same expensive result is needed often and may be a little old. Not as a replacement for a missing index.
 - **How do you make sure it doesn't come back?** With an alert on the percentile, a load test, or a test that counts queries.
+- **Throughput or latency?** *Latency* is how long one request takes, *throughput* how many are finished per second. You can improve one and make the other worse, for example with larger batches.
 
 ## Common trap
 

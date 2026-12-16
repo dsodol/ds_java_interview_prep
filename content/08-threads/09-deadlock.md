@@ -71,6 +71,7 @@ ordered transfers finished
 
 - **What's a livelock?** The threads aren't blocked, but keep reacting to each other without getting anywhere, like two people who step aside in the same direction. Waiting a random time helps.
 - **Can it happen in a database?** Yes, often. The database notices it and cancels one transaction. Your application should retry that one.
+- **What are starvation and livelock?** With *starvation*, a thread never gets its turn, because others are always preferred. With a *livelock*, threads keep reacting to each other, but nobody gets any further. With a *deadlock*, they simply stand still.
 
 ## Common trap
 
